@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "250392832709",
+    "project_id": "wallet-app-75d2a",
+    "storage_bucket": "wallet-app-75d2a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:250392832709:android:e8a96ff1e6c8a9eb221eac",
+        "android_client_info": {
+          "package_name": "com.example.walletapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfAQA0Vua161hiyYMSPXYthRSs2Slo-0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
