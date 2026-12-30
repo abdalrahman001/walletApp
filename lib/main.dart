@@ -1,15 +1,16 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:walletapp/features/sign_in/presentation/views/sign_in_view.dart';
+import 'package:walletapp/core/get_it/get_it.dart';
+import 'package:walletapp/features/onboarding/presentation/views/splash_view.dart';
 import 'package:walletapp/l10n/app_localizations.dart';
-import 'package:walletapp/l10n/app_localizations_en.dart';
-import 'package:firebase_core/firebase_core.dart';
+
 import 'firebase_options.dart';
-import 'features/sign_up/presentation/views/sign_up_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  setUpServiceLocator();
   runApp(const MyApp());
 }
 
@@ -26,9 +27,9 @@ class MyApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: Locale('ar'),
-        title: 'Flutter Demo',
+        title: 'مصاريف',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-        home: const SignUpView(),
+        home: const SplashView(),
       ),
     );
   }

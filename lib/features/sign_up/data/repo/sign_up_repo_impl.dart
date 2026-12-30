@@ -10,9 +10,9 @@ class SignUpRepoImpl implements SignUpRepo{
   SignUpRepoImpl({required this.signUpDataSource});
 
   @override
-  Future<UserModel> signUp({required String email, required String password}) async {
+  Future<UserModel> signUp({required String email, required String password, required String name}) async {
 
-    final user=await signUpDataSource.signUp(email: email, password: password);
+    final user=await signUpDataSource.signUp(email: email, password: password,name: name);
     if(user==null){
       throw AppException('wrong Email or password');
     }

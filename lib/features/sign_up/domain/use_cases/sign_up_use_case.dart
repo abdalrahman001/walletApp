@@ -7,9 +7,9 @@ class SignUpUseCase {
   final SignUpRepo signUpRepo;
 
   SignUpUseCase({required this.signUpRepo});
-  Future<Either<AppException, UserModel>>call({required String email,required String password}) async {
+  Future<Either<AppException, UserModel>>call({required String email,required String password,required String name}) async {
     try{
-      return Right(await signUpRepo.signUp(email: email, password: password));
+      return Right(await signUpRepo.signUp(email: email, password: password, name: name));
     }on Exception catch(e){
       return Left(AppException(e.toString()));
     }
