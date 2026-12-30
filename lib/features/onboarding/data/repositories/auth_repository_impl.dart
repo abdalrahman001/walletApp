@@ -4,7 +4,7 @@ import 'package:walletapp/features/onboarding/domain/repositories/auth_repositor
 class AuthRepositoryImpl implements AuthRepository {
   final AuthDataSource dataSource;
 
-  const AuthRepositoryImpl(this.dataSource);
+  const AuthRepositoryImpl({required this.dataSource});
 
   @override
   Future<bool> isLoggedIn() {

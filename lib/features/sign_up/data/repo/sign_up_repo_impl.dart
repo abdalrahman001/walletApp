@@ -16,7 +16,7 @@ class SignUpRepoImpl implements SignUpRepo{
     if(user==null){
       throw AppException('wrong Email or password');
     }
-    return UserModel(name: user.displayName!, email: user.email!, id: user.uid);
+    return UserModel(name: name, email: user.email!, id: user.uid);
   }
 
 }

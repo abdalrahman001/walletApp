@@ -2,9 +2,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:walletapp/core/get_it/get_it.dart';
+import 'package:walletapp/core/themes/colors.dart';
 import 'package:walletapp/features/onboarding/presentation/views/splash_view.dart';
+import 'package:walletapp/features/sign_in/presentation/views/sign_in_view.dart';
+import 'package:walletapp/features/sign_up/presentation/views/sign_up_view.dart';
 import 'package:walletapp/l10n/app_localizations.dart';
 
+import 'features/home/presentation/views/home_view.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -28,7 +32,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: Locale('ar'),
         title: 'مصاريف',
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+        theme: ThemeData(colorScheme: .fromSeed(seedColor: primaryColor)),
         home: const SplashView(),
       ),
     );

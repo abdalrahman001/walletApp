@@ -7,6 +7,7 @@ import 'package:walletapp/core/widgets/CustomTextField.dart';
 import 'package:walletapp/core/widgets/common_text_widget.dart';
 import 'package:walletapp/core/widgets/custom_filled_button.dart';
 import 'package:walletapp/features/sign_up/presentation/cubit/sign_un_cubit.dart';
+import 'package:walletapp/features/sign_up/presentation/cubit/sign_un_state.dart';
 
 class SignUpForm extends StatelessWidget {
   const SignUpForm({
@@ -16,7 +17,9 @@ class SignUpForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: context.read<SignUnCubit>().formKey,
+      key: context
+          .read<SignUnCubit>()
+          .formKey,
       child: Material(
         color: Colors.white,
         elevation: 0.1,
@@ -42,8 +45,10 @@ class SignUpForm extends StatelessWidget {
                 ),
                 hintText: "أحمد محمود",
                 color: scaffoldBackgroundColor,
-                controller:  context.read<SignUnCubit>().nameController,
-                validator:  (v)=>Validators.validateName(v),
+                controller: context
+                    .read<SignUnCubit>()
+                    .nameController,
+                validator: (v) => Validators.validateName(v),
               ),
               SizedBox(height: 16.h),
 
@@ -62,8 +67,10 @@ class SignUpForm extends StatelessWidget {
                 ),
                 hintText: "ahmed@example.com",
                 color: scaffoldBackgroundColor,
-                controller:  context.read<SignUnCubit>().emailController,
-                validator:  (v)=>Validators.validateEmail(v),
+                controller: context
+                    .read<SignUnCubit>()
+                    .emailController,
+                validator: (v) => Validators.validateEmail(v),
               ),
               SizedBox(height: 16.h),
 
@@ -75,7 +82,7 @@ class SignUpForm extends StatelessWidget {
               SizedBox(height: 4.h),
 
               CustomTextField(
-                validator:  (v)=>Validators.validatePassword(v),
+                validator: (v) => Validators.validatePassword(v),
                 isPassword: true,
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Padding(
@@ -84,7 +91,9 @@ class SignUpForm extends StatelessWidget {
                 ),
                 hintText: "••••••••",
                 color: scaffoldBackgroundColor,
-                controller:  context.read<SignUnCubit>().passwordController,
+                controller: context
+                    .read<SignUnCubit>()
+                    .passwordController,
               ),
               SizedBox(height: 16.h),
 
@@ -96,7 +105,7 @@ class SignUpForm extends StatelessWidget {
               SizedBox(height: 4.h),
 
               CustomTextField(
-                validator:  (v)=>Validators.validatePassword(v),
+                validator: (v) => Validators.validatePassword(v),
 
                 isPassword: true,
                 keyboardType: TextInputType.emailAddress,
@@ -106,22 +115,30 @@ class SignUpForm extends StatelessWidget {
                 ),
                 hintText: "••••••••",
                 color: scaffoldBackgroundColor,
-                controller:  context.read<SignUnCubit>().confirmPasswordController,
+                controller: context
+                    .read<SignUnCubit>()
+                    .confirmPasswordController,
               ),
               SizedBox(height: 24.h,),
-              CustomFilledButton(
-                onPressed: () {
-                  context.read<SignUnCubit>().signUp();
+              BlocBuilder<SignUnCubit, SignUnState>(
+                buildWhen: (p,c)=>c.loading!=p.loading,
+                builder: (context, state) {
+                  return CustomFilledButton(
+                    isLoading:state.loading,
+                    onPressed: () {
+                      context.read<SignUnCubit>().signUp();
+                    },
+                    color: primaryColor,
+                    width: double.infinity,
+                    height: 50.h,
+                    widget: CommonTextWidget(
+                      size: 16.sp,
+                      weight: FontWeight(600),
+                      'إنشاء حساب',
+                      color: Colors.white,
+                    ),
+                  );
                 },
-                color: primaryColor,
-                width: double.infinity,
-                height: 50.h,
-                widget: CommonTextWidget(
-                  size: 16.sp,
-                  weight: FontWeight(600),
-                  'إنشاء حساب',
-                  color: Colors.white,
-                ),
               ),
             ],
           ),

@@ -5,10 +5,11 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:walletapp/core/get_it/get_it.dart';
 import 'package:walletapp/core/themes/colors.dart';
+import 'package:walletapp/core/widgets/common_text_widget.dart';
 import 'package:walletapp/features/home/presentation/views/home_view.dart';
 import 'package:walletapp/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:walletapp/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:walletapp/features/onboarding/presentation/views/onboarding_view.dart';
+import 'package:walletapp/features/sign_in/presentation/views/sign_in_view.dart';
 import 'package:walletapp/gen/assets.gen.dart';
 
 class SplashView extends StatelessWidget {
@@ -19,44 +20,44 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => (cubit ?? getIt<OnboardingCubit>())..checkAuthStatus(),
-      child: BlocListener<OnboardingCubit, OnboardingState>(
-        listener: (context, state) {
-          switch (state.status) {
-            case OnboardingStatus.authenticated:
-              _open(context, const HomeView());
-            case OnboardingStatus.unauthenticated:
-            case OnboardingStatus.failure:
-              _open(context, const OnboardingView());
-            case OnboardingStatus.initial:
-            case OnboardingStatus.loading:
-              break;
-          }
-        },
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light.copyWith(
-            statusBarColor: primaryColor,
-            systemNavigationBarColor: primaryColor,
+      create: (context) => getIt<OnboardingCubit>(),
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<OnboardingCubit, OnboardingState>(
+            listenWhen: (p, c) => p.error != c.error && c.error != null,
+            listener: (context, state) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: CommonTextWidget(
+                    state.error.toString(),
+                    color: Colors.white,
+                  ),
+                ),
+              );
+            },
           ),
-          child: Scaffold(
-            backgroundColor: primaryColor,
-            body: Center(
-              child: SvgPicture.asset(Assets.svg.wallet, width: 84.w),
-            ),
+          BlocListener<OnboardingCubit, OnboardingState>(
+            listenWhen: (p, c) =>
+                p.loggedIn != c.loggedIn && c.loggedIn != null,
+            listener: (context, state) {
+              if (state.loggedIn!) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeView()),
+                );
+              }else{
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SignInView()),
+                );
+              }
+            },
           ),
+        ],
+        child: Scaffold(
+          backgroundColor: primaryColor,
+          body: Center(child: SvgPicture.asset(Assets.svg.wallet, width: 84.w)),
         ),
-      ),
-    );
-  }
-
-  void _open(BuildContext context, Widget page) {
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        pageBuilder: (_, _, _) => page,
-        transitionDuration: const Duration(milliseconds: 350),
-        transitionsBuilder: (_, animation, _, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
       ),
     );
   }

@@ -65,10 +65,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
       height: widget.height,
       width: widget.width,
       child: TextFormField(
+
         cursorHeight:widget.cursorHeight?? 25.h,
         inputFormatters: widget.inputFormatters,
         keyboardType: widget.keyboardType,
-        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         controller: widget.controller,
         validator: widget.validator,
         readOnly: widget.readOnly,
