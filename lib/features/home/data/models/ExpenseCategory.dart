@@ -15,16 +15,18 @@ class ExpenseCategory {
 
   Color get color => Color(colorValue);
 
-  factory ExpenseCategory.fromJson(Map<String, dynamic> json) {
+  IconData get iconData => icon.toIcon();
+
+  factory ExpenseCategory.fromMap(Map<String, dynamic> map) {
     return ExpenseCategory(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      colorValue: json['colorValue'] as int,
-      icon: json['icon'] as String,
+      id: map['id'] as String,
+      name: map['name'] as String,
+      colorValue: map['colorValue'] as int,
+      icon: map['icon'] as String,
     );
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toMap() {
     return {
       'id': id,
       'name': name,
@@ -45,5 +47,35 @@ class ExpenseCategory {
       colorValue: colorValue ?? this.colorValue,
       icon: icon ?? this.icon,
     );
+  }
+}
+
+extension IconStringExtension on String {
+
+  IconData toIcon() {
+
+    switch (this) {
+
+      case 'restaurant':
+        return Icons.restaurant;
+
+      case 'directions_car':
+        return Icons.directions_car;
+
+      case 'receipt_long':
+        return Icons.receipt_long;
+
+      case 'shopping_bag':
+        return Icons.shopping_bag;
+
+      case 'medical_services':
+        return Icons.medical_services;
+
+      case 'more_horiz':
+        return Icons.more_horiz;
+
+      default:
+        return Icons.category;
+    }
   }
 }
