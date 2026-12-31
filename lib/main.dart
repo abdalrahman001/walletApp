@@ -8,6 +8,7 @@ import 'package:walletapp/features/sign_in/presentation/views/sign_in_view.dart'
 import 'package:walletapp/features/sign_up/presentation/views/sign_up_view.dart';
 import 'package:walletapp/l10n/app_localizations.dart';
 
+import 'features/add_expence/presentation/view/AddExpenseView.dart';
 import 'features/home/presentation/views/home_view.dart';
 import 'firebase_options.dart';
 
@@ -33,7 +34,7 @@ class MyApp extends StatelessWidget {
         locale: Locale('ar'),
         title: 'مصاريف',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: primaryColor)),
-        home: const SplashView(),
+        home: const AddExpenseView(),
       ),
     );
   }
