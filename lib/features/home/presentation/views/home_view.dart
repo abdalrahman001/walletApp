@@ -8,6 +8,8 @@ import 'package:walletapp/core/widgets/common_text_widget.dart';
 import 'package:walletapp/features/home/data/models/ExpenseCategory.dart';
 import 'package:walletapp/features/home/data/models/category_summery.dart';
 
+import '../widgets/RecentExpensesSection.dart';
+
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
@@ -146,9 +148,27 @@ class HomeView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 16.h),
-              Row(children: [
-                CommonTextWidget('آخر 5 مصاريف',size: 16.sp,weight: FontWeight(600),)
-              ]),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CommonTextWidget(
+                    'آخر 5 مصاريف',
+                    size: 16.sp,
+                    weight: FontWeight(600),
+                  ),
+
+                  CommonTextWidget(
+                    'عرض الكل',
+                    size: 14.sp,
+                    color: appGreen,
+                    weight: FontWeight(600),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+
+              RecentExpensesSection(),
+              SizedBox(height: 40.h)
             ],
           ),
         ),
