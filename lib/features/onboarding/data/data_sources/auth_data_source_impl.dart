@@ -6,7 +6,6 @@ class AuthDataSourceImpl implements AuthDataSource {
 
   @override
   Future<bool> isLoggedIn() async {
-    await FirebaseAuth.instance.signOut();
     return FirebaseAuth.instance.currentUser != null;
   }
 }

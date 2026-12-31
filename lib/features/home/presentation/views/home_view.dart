@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:walletapp/core/themes/colors.dart';
 import 'package:walletapp/core/widgets/chart%20widget.dart';
 import 'package:walletapp/core/widgets/common_text_widget.dart';
-import 'package:walletapp/core/widgets/custom_filled_button.dart';
-import 'package:walletapp/gen/assets.gen.dart';
+import 'package:walletapp/features/home/data/models/ExpenseCategory.dart';
+import 'package:walletapp/features/home/data/models/category_summery.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -13,64 +14,141 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 70.h ,
+        actionsPadding: EdgeInsetsGeometry.directional(end: 16.w),
+        title: CommonTextWidget('الرئيسية', size: 20, weight: FontWeight.bold),
+        actions: [
+          Material(
+            borderRadius: BorderRadius.circular(30.r),
+            color: Colors.white,
+            elevation: 0.1,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0).dm,
+              child: Row(
+                children: [
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.arrow_back_ios, size: 12.sp),
+                    style: IconButton.styleFrom(
+                      padding: EdgeInsets.all(4).dm,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: CommonTextWidget(
+                      '${DateFormat('MMMM', 'ar').format(DateTime.now())} ${DateTime.now().year}',
+                      size: 14.sp,
+                      weight: FontWeight(600),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.arrow_forward_ios, size: 12.sp),
+                    style: IconButton.styleFrom(
+                      padding: EdgeInsets.all(4).dm,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       backgroundColor: scaffoldBackgroundColor,
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16).dm,
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16).dm,
+        child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Material(
+                borderRadius: BorderRadius.circular(16.r),
                 elevation: 0.1,
                 color: Colors.white,
                 child: Padding(
-                  padding: const EdgeInsets.all(16.0).dm,
+                  padding: const EdgeInsets.all(15.0).dm,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CommonTextWidget('إجمالي مصاريف الشهر', size: 14.sp),
+                          CommonTextWidget('إجمالي مصاريف الشهر', size: 12.sp),
                           CommonTextWidget(
-                            'إجمالي مصاريف الشهر',
+                            '65% من الميزانية',
                             size: 12.sp,
                             color: appGreen,
                             weight: FontWeight(600),
                           ),
                         ],
                       ),
-                      SizedBox(height: 16.h,),
-                      CommonTextWidget('4,250 ج.م', size: 24.sp,weight: FontWeight(700),),
-                      SizedBox(height: 16.h,),
+                      SizedBox(height: 8.h),
+                      CommonTextWidget(
+                        lineHeight: 0.9,
+                        '4,250 ج.م',
+                        size: 22.sp,
+                        weight: FontWeight(700),
+                      ),
+                      SizedBox(height: 12.h),
                       SizedBox(
-                        height: 10,
+                        height: 8,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
                           child: LinearProgressIndicator(
+                            borderRadius: BorderRadius.circular(8).r,
                             value: 0.75,
-                            backgroundColor: appGreen,
-                            valueColor: const AlwaysStoppedAnimation(Colors.green),
+                            backgroundColor: progressBarBackground,
+                            valueColor: AlwaysStoppedAnimation(appGreen),
                           ),
                         ),
-                      )
+                      ),
+                      SizedBox(height: 8.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          CommonTextWidget('المصروف: 4,250 ج.م'),
+                          CommonTextWidget('المتبقي: 2,250 ج.م'),
+                        ],
+                      ),
                     ],
                   ),
                 ),
               ),
-              ExpenseDonutChart(items: _items),
-              SizedBox(
-                height: 150.h,
-                child: ListView.builder(
-                  itemBuilder: (context, index) {
-                    return ExpenseLegend(item: _items[index]);
-                  },
-                  itemCount: _items.length,
+              SizedBox(height: 16.h),
+              Material(
+                borderRadius: BorderRadius.circular(16.r),
+                elevation: 0.1,
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0).dm,
+                  child: Column(
+                    children: [
+                      ExpenseDonutChart(items: dummyCategorySummaries),
+                      SizedBox(height: 16.h),
+                      ListView.builder(
+                        padding: EdgeInsets.zero,
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          return ExpenseLegend(
+                            item: dummyCategorySummaries[index],
+                          );
+                        },
+                        itemCount: categories.length,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              // CustomFilledButton(
-              //   widget: CommonTextWidget(text),
-              // )
+              SizedBox(height: 16.h),
+              Row(children: [
+                CommonTextWidget('آخر 5 مصاريف',size: 16.sp,weight: FontWeight(600),)
+              ]),
             ],
           ),
         ),
@@ -79,35 +157,43 @@ class HomeView extends StatelessWidget {
   }
 }
 
-final List<ExpenseItem> _items = [
-  ExpenseItem(
+final List<ExpenseCategory> categories = [
+  ExpenseCategory(
+    id: 'food',
     name: 'أكل',
-    amount: 1445,
-    percentage: 50,
-    color: Color(0xFFF97316),
+    colorValue: 0xFFF97316,
+    icon: 'restaurant',
   ),
-  ExpenseItem(
+  ExpenseCategory(
+    id: 'bills',
     name: 'فواتير',
-    amount: 1105,
-    percentage: 26,
-    color: Color(0xFF8B5CF6),
+    colorValue: 0xFF8B5CF6,
+    icon: 'receipt_long',
   ),
-  ExpenseItem(
+  ExpenseCategory(
+    id: 'shopping',
     name: 'تسوق',
-    amount: 850,
-    percentage: 30,
-    color: Color(0xFFEC4899),
+    colorValue: 0xFFEC4899,
+    icon: 'shopping_bag',
   ),
-  ExpenseItem(
+  ExpenseCategory(
+    id: 'transportation',
     name: 'مواصلات',
-    amount: 510,
-    percentage: 12,
-    color: Color(0xFF3B82F6),
+    colorValue: 0xFF3B82F6,
+    icon: 'directions_car',
   ),
-  ExpenseItem(
+  ExpenseCategory(
+    id: 'health',
     name: 'صحة',
-    amount: 340,
-    percentage: 5,
-    color: Color(0xFFEF4444),
+    colorValue: 0xFFEF4444,
+    icon: 'favorite',
   ),
+];
+
+final List<CategorySummery> dummyCategorySummaries = [
+  CategorySummery(category: categories[0], amount: 1445, percentage: 34),
+  CategorySummery(category: categories[1], amount: 1105, percentage: 26),
+  CategorySummery(category: categories[2], amount: 850, percentage: 20),
+  CategorySummery(category: categories[3], amount: 510, percentage: 12),
+  CategorySummery(category: categories[4], amount: 340, percentage: 8),
 ];

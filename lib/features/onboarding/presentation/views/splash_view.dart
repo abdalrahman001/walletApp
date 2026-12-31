@@ -41,12 +41,12 @@ class SplashView extends StatelessWidget {
                 p.loggedIn != c.loggedIn && c.loggedIn != null,
             listener: (context, state) {
               if (state.loggedIn!) {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => HomeView()),
                 );
               }else{
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => SignInView()),
                 );
