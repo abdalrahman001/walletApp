@@ -1,67 +1,56 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:walletapp/core/themes/colors.dart';
 import 'package:walletapp/core/widgets/common_text_widget.dart';
+import 'package:walletapp/features/home/data/models/Expense.dart';
+import 'package:walletapp/features/home/presentation/cubit/home_cubit.dart';
+import 'package:walletapp/features/home/presentation/cubit/home_state.dart';
 
 import 'RecentExpenseItem.dart';
 
 class RecentExpensesSection extends StatelessWidget {
   const RecentExpensesSection({super.key});
 
+  String _formatAmount(double amount) {
+    return amount == amount.roundToDouble()
+        ? amount.toStringAsFixed(0)
+        : amount.toStringAsFixed(2);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Material(
+    return BlocSelector<HomeCubit, HomeState, List<Expense>>(
+      selector: (state) => state.recentExpenses,
+      builder: (context, expenses) {
+        if (expenses.isEmpty) {
+          return CommonTextWidget(
+            'لا توجد مصاريف بعد',
+            size: 14.sp,
+            color: Colors.grey,
+          );
+        }
+
+        return Material(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           elevation: 0.2,
           child: Column(
-            children: const [
-              RecentExpenseItem(
-                title: 'أكل',
-                subtitle: 'غداء في وسط البلد',
-                amount: '185 ج.م',
-                icon: Icons.restaurant,
-                iconColor: Color(0xFFFFA726),
-              ),
-
-              RecentExpenseItem(
-                title: 'مواصلات',
-                subtitle: 'أوبر للمطار',
-                amount: '240 ج.م',
-                icon: Icons.directions_car,
-                iconColor: Color(0xFF4F83FF),
-              ),
-
-              RecentExpenseItem(
-                title: 'فواتير',
-                subtitle: 'فاتورة الكهرباء',
-                amount: '620 ج.م',
-                icon: Icons.receipt_long,
-                iconColor: Color(0xFF8B5CF6),
-              ),
-
-              RecentExpenseItem(
-                title: 'تسوق',
-                subtitle: 'سوبر ماركت الأسبوعي',
-                amount: '540 ج.م',
-                icon: Icons.shopping_bag,
-                iconColor: Color(0xFFEC4899),
-              ),
-
-              RecentExpenseItem(
-                title: 'صحة',
-                subtitle: 'أدوية من الصيدلية',
-                amount: '165 ج.م',
-                icon: Icons.medical_services,
-                iconColor: Color(0xFFFF5252),
-                showDivider: false,
-              ),
+            children: [
+              for (var i = 0; i < expenses.length; i++)
+                RecentExpenseItem(
+                  title: expenses[i].category.name,
+                  subtitle: expenses[i].description.isEmpty
+                      ? expenses[i].title
+                      : expenses[i].description,
+                  amount: '${_formatAmount(expenses[i].amount)} ج.م',
+                  icon: expenses[i].category.iconData,
+                  iconColor: expenses[i].category.color,
+                  showDivider: i != expenses.length - 1,
+                ),
             ],
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 }

@@ -8,18 +8,40 @@ class AddExpenseState extends Equatable{
   final ExpenseCategory selectedCategory;
   final bool? success;
   final AppException? error;
+  final String amount;
+  final DateTime date;
+  final String note;
+  final bool loading;
 
-  AddExpenseState({ExpenseCategory? category, this.success, this.error})
-  : selectedCategory = category??categories.first;
+  AddExpenseState({
+    ExpenseCategory? category,
+    this.success,
+    this.error,
+    this.amount = '0',
+    DateTime? date,
+    this.note = '',
+    this.loading = false,
+  }) : selectedCategory = category??categories.first,
+       date = date ?? DateTime.now();
 
   AddExpenseState copyWith({
     ExpenseCategory? category,
     bool? success,
     AppException? error,
+    bool clearError = false,
+    bool clearSuccess = false,
+    String? amount,
+    DateTime? date,
+    String? note,
+    bool? loading,
   })=>AddExpenseState(
     category: category??this.selectedCategory,
-    success: success??this.success,
-    error: error??this.error,
+    success: clearSuccess ? null : success??this.success,
+    error: clearError ? null : error??this.error,
+    amount: amount??this.amount,
+    date: date??this.date,
+    note: note??this.note,
+    loading: loading??this.loading,
   );
   @override
   // TODO: implement props
@@ -27,6 +49,9 @@ class AddExpenseState extends Equatable{
     selectedCategory,
     success,
     error,
+    amount,
+    date,
+    note,
+    loading,
   ];
 }
-

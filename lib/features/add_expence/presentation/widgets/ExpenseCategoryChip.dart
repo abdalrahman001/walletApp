@@ -1,82 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:walletapp/core/themes/colors.dart';
+import 'package:walletapp/core/widgets/common_text_widget.dart';
 import 'package:walletapp/features/home/data/models/ExpenseCategory.dart';
 
-import '../../../../core/widgets/common_text_widget.dart';
-
-
 class ExpenseCategoryChip extends StatelessWidget {
-
   final ExpenseCategory category;
   final bool selected;
-  final VoidCallback onTap;
-
+  final ValueChanged<bool>? onSelected;
 
   const ExpenseCategoryChip({
     super.key,
     required this.category,
     required this.selected,
-    required this.onTap,
+    required this.onSelected,
   });
-
 
   @override
   Widget build(BuildContext context) {
-
-
-    return GestureDetector(
-
-      onTap: onTap,
-
-      child: AnimatedContainer(
-
-        duration: const Duration(milliseconds: 200),
-
-        padding: EdgeInsets.symmetric(
-          horizontal: 12.w,
-          vertical: 10.h,
+    return ChoiceChip(
+      selected: selected,
+      onSelected: onSelected,
+      showCheckmark: false,
+      padding: EdgeInsets.zero,
+      labelPadding: EdgeInsets.zero,
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      selectedColor: primaryColor.withAlpha(30),
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.r),
+        side: BorderSide(
+          color: selected ? primaryColor : textFieldBorderColor,
+          width: 1.5,
         ),
-
-
-        decoration: BoxDecoration(
-
-          color: selected
-              ? category.color
-              : category.color.withOpacity(.12),
-
-
-          borderRadius: BorderRadius.circular(12.r),
-
-        ),
-
-
+      ),
+      label: SizedBox.expand(
         child: Column(
-
           mainAxisAlignment: MainAxisAlignment.center,
-
           children: [
-
-            Icon(
-              category.iconData,
-              size: 22.sp,
-              color: selected
-                  ? Colors.white
-                  : category.color,
+            Container(
+              padding: const EdgeInsets.all(6).dm,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected
+                    ? category.color
+                    : category.color.withAlpha(38),
+              ),
+              child: Icon(
+                category.iconData,
+                size: 16.sp,
+                color: selected ? Colors.white : category.color,
+              ),
             ),
-
-
-            SizedBox(height: 6.h),
-
-
+            SizedBox(height: 4.h),
             CommonTextWidget(
               category.name,
               size: 12.sp,
-              color: selected
-                  ? Colors.white
-                  : Colors.black,
               weight: FontWeight.w600,
+              maxLines: 1,
             ),
-
           ],
         ),
       ),

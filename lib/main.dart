@@ -1,8 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:walletapp/core/get_it/get_it.dart';
 import 'package:walletapp/core/themes/colors.dart';
+import 'package:walletapp/features/home/presentation/cubit/home_cubit.dart';
 import 'package:walletapp/features/onboarding/presentation/views/splash_view.dart';
 import 'package:walletapp/features/sign_in/presentation/views/sign_in_view.dart';
 import 'package:walletapp/features/sign_up/presentation/views/sign_up_view.dart';
@@ -16,7 +18,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   setUpServiceLocator();
-  runApp(const MyApp());
+  runApp(BlocProvider(
+    create: (context) => getIt<HomeCubit>(),
+    child: MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -34,7 +39,7 @@ class MyApp extends StatelessWidget {
         locale: Locale('ar'),
         title: 'مصاريف',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: primaryColor)),
-        home: const AddExpenseView(),
+        home: const SplashView(),
       ),
     );
   }

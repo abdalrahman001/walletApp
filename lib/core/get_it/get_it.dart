@@ -1,4 +1,16 @@
 import 'package:get_it/get_it.dart';
+import 'package:walletapp/features/add_expence/data/data_source/add_expense_data_source.dart';
+import 'package:walletapp/features/add_expence/data/data_source/add_expense_data_source_impl.dart';
+import 'package:walletapp/features/add_expence/data/repo/add_expense_repo_impl.dart';
+import 'package:walletapp/features/add_expence/domain/repo/add_expense_repo.dart';
+import 'package:walletapp/features/add_expence/domain/use_cases/add_expense_use_case.dart';
+import 'package:walletapp/features/add_expence/presentation/cubit/add_expence_cubit.dart';
+import 'package:walletapp/features/home/data/data_source/expense_data_source.dart';
+import 'package:walletapp/features/home/data/data_source/expense_data_source_impl.dart';
+import 'package:walletapp/features/home/data/repo/expense_repo_impl.dart';
+import 'package:walletapp/features/home/domain/repo/expense_repo.dart';
+import 'package:walletapp/features/home/domain/use_cases/get_user_expenses_use_case.dart';
+import 'package:walletapp/features/home/presentation/cubit/home_cubit.dart';
 import 'package:walletapp/features/onboarding/data/data_sources/auth_data_source.dart';
 import 'package:walletapp/features/onboarding/data/data_sources/auth_data_source_impl.dart';
 import 'package:walletapp/features/onboarding/data/repositories/auth_repository_impl.dart';
@@ -36,4 +48,14 @@ void setUpServiceLocator() {
   getIt.registerFactory<AuthRepository>(() => AuthRepositoryImpl(dataSource: getIt()),);
   getIt.registerFactory<GetCurrentUserUseCase>(() => GetCurrentUserUseCase(repository: getIt()),);
   getIt.registerFactory<OnboardingCubit>(()=>OnboardingCubit(getCurrentUserUseCase: getIt()),);
+
+  getIt.registerFactory<AddExpenseDataSource>(() => AddExpenseDataSourceImpl());
+  getIt.registerFactory<AddExpenseRepo>(() => AddExpenseRepoImpl(addExpenseDataSource: getIt()),);
+  getIt.registerFactory<AddExpenseUseCase>(() => AddExpenseUseCase(addExpenseRepo: getIt()),);
+  getIt.registerFactory<AddExpenseCubit>(() => AddExpenseCubit(addExpenseUseCase: getIt()),);
+
+  getIt.registerFactory<ExpenseDataSource>(() => ExpenseDataSourceImpl());
+  getIt.registerFactory<ExpenseRepo>(() => ExpenseRepoImpl(expenseDataSource: getIt()),);
+  getIt.registerFactory<GetUserExpensesUseCase>(() => GetUserExpensesUseCase(expenseRepo: getIt()),);
+  getIt.registerLazySingleton<HomeCubit>(() => HomeCubit(getUserExpensesUseCase: getIt()),);
 }
